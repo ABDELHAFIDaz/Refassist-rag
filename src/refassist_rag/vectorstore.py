@@ -16,7 +16,7 @@ def get_vectorstore():
     )
     return Chroma(
         collection_name="regulations",
-        embedding_function=embeddings,       # turns text into vectors
+        embedding_function=embeddings,
         persist_directory=str(DB_PATH),      # saves to disk
         collection_metadata={"hnsw:space": "cosine"},
     )

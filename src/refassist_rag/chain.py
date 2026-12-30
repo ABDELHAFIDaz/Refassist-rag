@@ -14,9 +14,9 @@ REFUSAL = "I cannot answer this from the FIFA World Cup 26 regulations."
 prompt = ChatPromptTemplate.from_messages([
     ("system",
      "Answer using only the context. If the context is not enough, "
-     "reply exactly: {refusal}"),
+     f"reply exactly: {REFUSAL}"),
     ("human", "Context:\n{context}\n\nQuestion: {question}"),
-]).partial(refusal=REFUSAL)
+])
 
 llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
 

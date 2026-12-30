@@ -1,7 +1,7 @@
 from .vectorstore import get_vectorstore
 
-THRESHOLD = 0.40   # maximum distance we accept
-TOP_K = 4          # number of chunks we ask for
+THRESHOLD = 0.40
+TOP_K = 4
 
 db = get_vectorstore()
 
