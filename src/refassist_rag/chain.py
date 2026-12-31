@@ -5,7 +5,7 @@ from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_groq import ChatGroq
 
 from .chunking import format_source
-from .retriever import retrieve
+from .retriever import retriever
 
 load_dotenv()
 
@@ -35,7 +35,7 @@ generate = (
 
 
 def respond(x):
-    if not x["docs"]:  # nothing passed the threshold: no LLM call
+    if not x["docs"]:
         return {"answer": REFUSAL, "sources": []}
     answer = generate.invoke(x).strip()
     if REFUSAL in answer:
@@ -45,6 +45,6 @@ def respond(x):
 
 
 chain = (
-    {"docs": RunnableLambda(retrieve), "question": RunnablePassthrough()}
+    {"docs": retriever, "question": RunnablePassthrough()}
     | RunnableLambda(respond)
 )
